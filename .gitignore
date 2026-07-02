@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Build output
+dist/
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Downloaded datasets & trained model weights (never commit data/PHI)
+data/raw/
+backend/app/models_store/
+*.pt
+*.pth
+*.h5
+*.onnx
+*.zip
+
+# Env / secrets
+.env
+*.local
+
+# Editor / OS
+.DS_Store
+.vscode/

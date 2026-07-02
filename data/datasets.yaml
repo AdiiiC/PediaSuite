@@ -1,0 +1,93 @@
+# Machine-readable registry of public pediatric datasets for PediaSuite.
+# Consumed by download_datasets.py. Use only public, de-identified data.
+
+bone_age:
+  - name: RSNA Pediatric Bone Age
+    provider: kaggle
+    ref: kmader/rsna-bone-age
+    kind: dataset
+    notes: ~12k hand X-rays with bone-age labels (months) and sex.
+  - name: RSNA Bone Age (challenge)
+    provider: kaggle
+    ref: tarunsolanki/rsna-bone-age-dataset
+    kind: dataset
+    notes: Full challenge set, ~14k images.
+
+pneumonia:
+  - name: Chest X-Ray Images (Pneumonia)
+    provider: kaggle
+    ref: paultimothymooney/chest-xray-pneumonia
+    kind: dataset
+    notes: 5856 pediatric CXRs, normal/bacterial/viral. CC BY 4.0.
+  - name: Labeled Chest X-Ray Images
+    provider: kaggle
+    ref: tolgadincer/labeled-chest-xray-images
+    kind: dataset
+    notes: Guangzhou Women & Children's Medical Center cohort.
+
+sepsis:
+  - name: PhysioNet 2019 Sepsis Challenge
+    provider: physionet
+    ref: challenge-2019/1.0.0
+    kind: wget
+    url: https://physionet.org/files/challenge-2019/1.0.0/
+    notes: ICU vitals/labs time-series. Requires a free PhysioNet account.
+
+neonatal_eeg:
+  - name: Helsinki Neonatal EEG
+    provider: manual
+    url: https://zenodo.org/record/4940267
+    kind: manual
+    notes: 79 neonates, multichannel EEG. Download from Zenodo.
+
+infant_cry:
+  - name: Donate-a-Cry corpus
+    provider: git
+    ref: https://github.com/gveres/donateacry-corpus
+    kind: git
+    notes: ~450 labeled infant cries (MIT).
+
+# --- Reference standards (used by the deterministic calculators) ---------
+# These power growth, vaccine, dosing and jaundice. They are authoritative
+# reference tables rather than ML training sets; we still "validate" the
+# calculators against held-out rows from the same tables (see data/README.md).
+
+growth:
+  - name: WHO Child Growth Standards (weight-for-age)
+    provider: download
+    url: https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/weight-for-age/expandable-tables/wfa-boys-zscore-expanded-tables.xlsx
+    kind: download
+    notes: Boys 0-60mo weight-for-age z-score table (WHO, public).
+  - name: WHO Child Growth Standards (weight-for-age, girls)
+    provider: download
+    url: https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/weight-for-age/expandable-tables/wfa-girls-zscore-expanded-tables.xlsx
+    kind: download
+    notes: Girls 0-60mo weight-for-age z-score table (WHO, public).
+
+vaccine:
+  - name: CDC Immunization Schedule (child & adolescent)
+    provider: download
+    url: https://www.cdc.gov/vaccines/schedules/downloads/child/0-18yrs-child-combined-schedule.pdf
+    kind: download
+    notes: Reference schedule used to derive the due/overdue logic.
+
+dosing:
+  - name: WHO Model Formulary for Children
+    provider: manual
+    url: https://www.who.int/publications/i/item/9789241599320
+    kind: manual
+    notes: mg/kg dosing and caps reference. Download PDF and verify locally.
+
+jaundice:
+  - name: Bhutani hour-specific bilirubin nomogram
+    provider: manual
+    url: https://pediatrics.aappublications.org/content/103/1/6
+    kind: manual
+    notes: Hour-specific TSB risk zones. Used to validate jaundice thresholds.
+
+rop:
+  - name: Retinopathy of Prematurity (HVDROPDB / public ROP sets)
+    provider: kaggle
+    ref: ipremtim/retinopathy-of-prematurity
+    kind: dataset
+    notes: Fundus images graded for ROP plus-disease. Verify license before use.

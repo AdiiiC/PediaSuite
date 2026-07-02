@@ -1,0 +1,86 @@
+.wrap {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: var(--bg);
+}
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: 2.2rem;
+  border-top: 3px solid var(--primary);
+}
+.logo {
+  display: inline-grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.title {
+  margin: 0.7rem 0 0.15rem;
+  font-size: 1.7rem;
+}
+.subtitle {
+  margin: 0 0 1.6rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+.tabs {
+  display: flex;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 1.4rem;
+}
+.tab {
+  flex: 1;
+  border: none;
+  border-right: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+  padding: 0.55rem;
+}
+.tab:last-child {
+  border-right: none;
+}
+.tabActive {
+  background: var(--primary);
+  color: #fff;
+}
+.field {
+  margin-bottom: 1rem;
+}
+.label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.error {
+  background: var(--sev-high-bg);
+  color: var(--sev-high);
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+.submit {
+  width: 100%;
+  margin-top: 0.4rem;
+}
+.hint {
+  margin-top: 1.4rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.5;
+}
